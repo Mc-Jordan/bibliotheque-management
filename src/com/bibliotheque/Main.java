@@ -57,17 +57,16 @@ public class Main {
         System.out.println("\n\n");
         System.out.println("╔════════════════════════════════════════════════════════════╗");
         System.out.println("║                                                            ║");
-        System.out.println("║     ██████  ██ ██████  ██      ██  ██████  ████████        ║");
-        System.out.println("║     ██   ██ ██ ██   ██ ██      ██ ██    ██    ██           ║");
-        System.out.println("║     ██████  ██ ██████  ██      ██ ██    ██    ██           ║");
-        System.out.println("║     ██   ██ ██ ██   ██ ██      ██ ██    ██    ██           ║");
-        System.out.println("║     ██████  ██ ██████  ███████ ██  ██████     ██           ║");
+        System.out.println("║     ██████  ██ ██████  ██      ██  ██████  ████████       ║");
+        System.out.println("║     ██   ██ ██ ██   ██ ██      ██ ██    ██    ██          ║");
+        System.out.println("║     ██████  ██ ██████  ██      ██ ██    ██    ██          ║");
+        System.out.println("║     ██   ██ ██ ██   ██ ██      ██ ██    ██    ██          ║");
+        System.out.println("║     ██████  ██ ██████  ███████ ██  ██████     ██          ║");
         System.out.println("║                                                            ║");
         System.out.println("║              SYSTÈME DE GESTION                            ║");
         System.out.println("║                                                            ║");
-        System.out.println("║         Projet POO Java avec PostgreSQL                    ║");
+        System.out.println("║         Projet POO Java avec PostgreSQL                   ║");
         System.out.println("║              Version 1.0 - 2025                            ║");
         System.out.println("╚════════════════════════════════════════════════════════════╝");
-
     }
 }

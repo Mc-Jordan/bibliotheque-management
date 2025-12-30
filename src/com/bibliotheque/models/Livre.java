@@ -165,12 +165,12 @@ public class Livre {
     @Override
     public String toString() {
         return String.format(
-                "        ┌─────────────────────────────────────────────────────┐\n" +
+                "┌─────────────────────────────────────────────────────┐\n" +
                         "│ ID: %-4d                                            │\n" +
-                        "│ Titre: %-44s                                        │\n" +
-                        "│ Auteur: %-43s                                       │\n" +
-                        "│ Catégorie: %-40s                                    │\n" +
-                        "│ Disponibles: %d/%d exemplaires                      │\n" +
+                        "│ Titre: %-44s │\n" +
+                        "│ Auteur: %-43s │\n" +
+                        "│ Catégorie: %-40s │\n" +
+                        "│ Disponibles: %d/%d exemplaires                        │\n" +
                         "└─────────────────────────────────────────────────────┘",
                 id, titre, auteur, categorie, exemplairesDisponibles, nombreExemplaires
         );

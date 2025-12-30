@@ -2,6 +2,9 @@ package com.bibliotheque.ui;
 
 import com.bibliotheque.models.*;
 import com.bibliotheque.services.BibliothequeService;
+import com.bibliotheque.utils.Logger;
+import com.bibliotheque.utils.ValidationUtils;
+
 import java.util.List;
 import java.util.Scanner;
 
@@ -26,21 +29,20 @@ public class Menu {
     }
 
     /**
-     * Affiche le menu principal et gère la navigation
+     * Menu principal et gère la navigation
      */
     public void afficherMenuPrincipal() {
         boolean continuer = true;
 
         while (continuer) {
-            afficherEnTete();
-            System.out.println("\n========== MENU PRINCIPAL ==========");
+            MenuHelper.afficherTitre("MENU PRINCIPAL");
             System.out.println("1. Gestion des Livres");
             System.out.println("2. Gestion des Membres");
             System.out.println("3. Gestion des Emprunts");
             System.out.println("4. Recherche");
             System.out.println("5. Statistiques");
             System.out.println("6. Quitter");
-            System.out.println("====================================");
+            MenuHelper.afficherSeparateur();
             System.out.print("Votre choix : ");
 
             try {
@@ -60,7 +62,7 @@ public class Menu {
                         menuRecherche();
                         break;
                     case 5:
-                        service.afficherStatistiques();
+                        afficherStatistiquesDetaillees();
                         pause();
                         break;
                     case 6:
@@ -85,15 +87,14 @@ public class Menu {
         boolean retour = false;
 
         while (!retour) {
-            afficherEnTete();
-            System.out.println("\n========== GESTION DES LIVRES ==========");
+            MenuHelper.afficherTitre("GESTION DES LIVRES");
             System.out.println("1. Ajouter un livre");
             System.out.println("2. Modifier un livre");
             System.out.println("3. Supprimer un livre");
             System.out.println("4. Afficher tous les livres");
             System.out.println("5. Afficher les livres disponibles");
             System.out.println("6. Retour au menu principal");
-            System.out.println("========================================");
+            MenuHelper.afficherSeparateur();
             System.out.print("Votre choix : ");
 
             try {
@@ -133,13 +134,25 @@ public class Menu {
      * Ajoute un nouveau livre
      */
     private void ajouterLivre() {
-        System.out.println("\n========== AJOUTER UN LIVRE ==========");
+        MenuHelper.afficherTitre("AJOUTER UN LIVRE");
 
         System.out.print("Titre : ");
         String titre = scanner.nextLine().trim();
 
+        if (!ValidationUtils.validerNonVide(titre)) {
+            MenuHelper.afficherErreur("Le titre est obligatoire");
+            pause();
+            return;
+        }
+
         System.out.print("Auteur : ");
         String auteur = scanner.nextLine().trim();
+
+        if (!ValidationUtils.validerNonVide(auteur)) {
+            MenuHelper.afficherErreur("L'auteur est obligatoire");
+            pause();
+            return;
+        }
 
         System.out.print("Catégorie : ");
         String categorie = scanner.nextLine().trim();
@@ -148,15 +161,22 @@ public class Menu {
         try {
             int nbExemplaires = Integer.parseInt(scanner.nextLine().trim());
 
+            if (!ValidationUtils.validerPositif(nbExemplaires)) {
+                MenuHelper.afficherErreur("Le nombre doit être positif");
+                pause();
+                return;
+            }
+
             Livre livre = new Livre(titre, auteur, categorie, nbExemplaires);
 
             if (service.ajouterLivre(livre)) {
-                System.out.println("\n✓✓✓ Livre ajouté avec succès ! ✓✓✓");
+                MenuHelper.afficherSucces("Livre ajouté avec succès ! ID: " + livre.getId());
+                Logger.logAction("AJOUT_LIVRE", "Livre: " + titre);
             } else {
-                System.out.println("\n❌ Échec de l'ajout du livre.");
+                MenuHelper.afficherErreur("Échec de l'ajout du livre");
             }
         } catch (NumberFormatException e) {
-            System.out.println("\n❌ Nombre d'exemplaires invalide.");
+            MenuHelper.afficherErreur("Nombre d'exemplaires invalide");
         }
 
         pause();
@@ -732,6 +752,14 @@ public class Menu {
         }
 
         pause();
+    }
+
+    /**
+     * Affiche les statistiques détaillées avec le service
+     */
+    private void afficherStatistiquesDetaillees() {
+        var statsService = new com.bibliotheque.services.StatistiquesService();
+        statsService.afficherRapportComplet();
     }
 
     /**

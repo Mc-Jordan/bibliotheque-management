@@ -13,9 +13,9 @@ import java.sql.SQLException;
  */
 public class DatabaseConnection {
     // Paramètres de connexion à PostgreSQL
-    private static final String URL = "jdbc:postgresql://localhost:5432/bibliotheque_db";
-    private static final String USER = "mcjordan";
-    private static final String PASSWORD = "mcjordan";
+    private static final String URL = "jdbc:postgresql://172.21.253.109:5432/bibliotheque_db";
+    private static final String USER = "kong";
+    private static final String PASSWORD = "sKs7LY64EhA";
 
     // Instance unique de connexion (Singleton)
     private static Connection connection = null;
@@ -45,7 +45,7 @@ public class DatabaseConnection {
             }
         } catch (ClassNotFoundException e) {
             System.err.println("❌ ERREUR : Driver PostgreSQL introuvable !");
-            System.err.println("   Assurez-vous que postgresql-42.6.0.jar est dans le classpath");
+            System.err.println("   Assurez-vous que postgresql-42.6.2.jar est dans le classpath");
             throw new RuntimeException("Driver PostgreSQL non trouvé", e);
         } catch (SQLException e) {
             System.err.println("❌ ERREUR : Impossible de se connecter à la base de données");

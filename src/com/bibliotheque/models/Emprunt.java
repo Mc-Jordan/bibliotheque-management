@@ -143,25 +143,25 @@ public class Emprunt {
         System.out.println("╔═══════════════════════════════════════════════════════╗");
         System.out.println("║           DÉTAILS DE L'EMPRUNT                        ║");
         System.out.println("╠═══════════════════════════════════════════════════════╣");
-        System.out.printf(" ║ ID Emprunt: %-42d                                     ║\n", id);
-        System.out.printf(" ║ ID Membre: %-43d                                      ║\n", membreId);
-        System.out.printf(" ║ ID Livre: %-44d                                       ║\n", livreId);
-        System.out.printf(" ║ Date d'emprunt: %-37s                                 ║\n", dateEmprunt);
-        System.out.printf(" ║ Date retour prévue: %-33s                             ║\n", dateRetourPrevue);
+        System.out.printf("║ ID Emprunt: %-42d║\n", id);
+        System.out.printf("║ ID Membre: %-43d║\n", membreId);
+        System.out.printf("║ ID Livre: %-44d║\n", livreId);
+        System.out.printf("║ Date d'emprunt: %-37s ║\n", dateEmprunt);
+        System.out.printf("║ Date retour prévue: %-33s ║\n", dateRetourPrevue);
 
         if (dateRetourEffective != null) {
-            System.out.printf(" ║ Date retour effective: %-30s                     ║\n", dateRetourEffective);
+            System.out.printf("║ Date retour effective: %-30s ║\n", dateRetourEffective);
         } else {
-            System.out.println("║ Date retour effective: Non retourné              ║");
+            System.out.println("║ Date retour effective: Non retourné                   ║");
         }
 
-        System.out.printf(" ║ Statut: %-45s                                           ║\n", statut);
+        System.out.printf("║ Statut: %-45s ║\n", statut);
 
         if (estEnRetard()) {
-            System.out.printf("║ ⚠ RETARD: %d jours                                   ║\n", getJoursRetard());
+            System.out.printf("║ ⚠ RETARD: %d jours                                     ║\n", getJoursRetard());
         }
 
-        System.out.printf(" ║ Pénalité: %-38s F CFA ║\n", penalite);
+        System.out.printf("║ Pénalité: %-38s F CFA║\n", penalite);
         System.out.println("╚═══════════════════════════════════════════════════════╝");
     }
 

@@ -226,14 +226,14 @@ public class BibliothequeService {
         List<Emprunt> empruntsEnRetard = empruntDAO.obtenirEmpruntsEnRetard();
 
         System.out.println("\n╔═══════════════════════════════════════════════════════╗");
-        System.out.println("  ║          STATISTIQUES DE LA BIBLIOTHÈQUE              ║");
-        System.out.println("  ╠═══════════════════════════════════════════════════════╣");
-        System.out.printf("   ║ Total livres: %-40d                                   ║\n", tousLivres.size());
-        System.out.printf("   ║ Livres disponibles: %-33d                             ║\n", livresDisponibles.size());
-        System.out.printf("   ║ Total membres: %-39d                                  ║\n", tousMembres.size());
-        System.out.printf("   ║ Membres actifs: %-36d                                 ║\n", membresActifs.size());
-        System.out.printf("   ║ Emprunts en cours: %-33d                              ║\n", empruntsEnCours.size());
-        System.out.printf("   ║ Emprunts en retard: %-32d                             ║\n", empruntsEnRetard.size());
-        System.out.println("  ╚═══════════════════════════════════════════════════════╝\n");
+        System.out.println("║          STATISTIQUES DE LA BIBLIOTHÈQUE              ║");
+        System.out.println("╠═══════════════════════════════════════════════════════╣");
+        System.out.printf("║ Total livres: %-40d║\n", tousLivres.size());
+        System.out.printf("║ Livres disponibles: %-33d ║\n", livresDisponibles.size());
+        System.out.printf("║ Total membres: %-39d║\n", tousMembres.size());
+        System.out.printf("║ Membres actifs: %-36d  ║\n", membresActifs.size());
+        System.out.printf("║ Emprunts en cours: %-33d  ║\n", empruntsEnCours.size());
+        System.out.printf("║ Emprunts en retard: %-32d  ║\n", empruntsEnRetard.size());
+        System.out.println("╚═══════════════════════════════════════════════════════╝\n");
     }
 }
